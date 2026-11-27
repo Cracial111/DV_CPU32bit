@@ -20,21 +20,25 @@ class decoder_driver extends uvm_driver #(decoder_seq_item);
     task run_phase(uvm_phase phase);
         decoder_seq_item item;
 
-        vif.valid = 0;
-        vif.instruction = 0;
+        // Giá trị idle trong lúc reset
+        vif.drv_cb.valid       <= 1'b0;
+        vif.drv_cb.instruction <= '0;
+        wait (vif.rst_n === 1'b1);
 
         forever begin
-            seq_item_port.get_next_item(item);
+            @(vif.drv_cb);
+            seq_item_port.try_next_item(item);
 
-            @(negedge vif.clk);
-            vif.instruction = item.instruction;
-            vif.valid = 1;
-
-            // Monitor sẽ lấy mẫu ở cạnh lên kế tiếp
-            @(negedge vif.clk);
-            vif.valid = 0;
-
-            seq_item_port.item_done();
+            if (item == null) begin
+                // Không có item: chu kỳ nghỉ
+                vif.drv_cb.valid <= 1'b0;
+            end
+            else begin
+                // Có item: lái ngay tại posedge, hỗ trợ back-to-back
+                vif.drv_cb.instruction <= item.instruction;
+                vif.drv_cb.valid       <= 1'b1;
+                seq_item_port.item_done();
+            end
         end
     endtask
 
