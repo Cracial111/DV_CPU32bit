@@ -9,6 +9,7 @@ package decoder_uvm_pkg;
     `include "tb_decoder_driver.sv"
     `include "tb_decoder_monitor.sv"
     `include "tb_decoder_scoreboard.sv"
+    `include "tb_decoder_coverage.sv"
     `include "tb_decoder_agent.sv"
     `include "tb_decoder_env.sv"
     `include "tb_decoder_test.sv"
