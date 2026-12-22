@@ -27,7 +27,7 @@ if {[file exists "../testbenches/uvm/${1}/${2}.sv"]} {
 vsim -c -coverage work.$2 +UVM_TESTNAME=$3 -do "
     coverage save -onexit ${2}.ucdb;
     run -all;
-    quit -f;
+    quit -sim;
 "
 
 # 4. In báo cáo coverage
