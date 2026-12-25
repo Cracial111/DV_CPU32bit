@@ -1,0 +1,1382 @@
+QuestaSim-64 vcover 2021.2_1 Coverage Utility 2021.05 May 15 2021
+Start time: 01:09:02 on Dec 25,2026
+vcover report -details coverage.ucdb 
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_data_memory/vif
+=== Design Unit: work.dm_if
+=================================================================================
+
+Assertion Coverage:
+    Assertions                       2         2         0   100.00%
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/tb_data_memory/vif/a_outputs_known
+                     ../tb/tb_dm_if.sv(30)              0          1
+/tb_data_memory/vif/a_rom_addr_passthru
+                     ../tb/tb_dm_if.sv(35)              0          1
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      13        13         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_data_memory/vif --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../tb/tb_dm_if.sv
+    16              1                          1     
+    23              1                          1     
+    25              1                          1     
+    25              2                          1     
+    25              3                          1     
+    25              4                          1     
+    25              5                          1     
+    25              6                          1     
+    25              7                          1     
+    26              1                          1     
+    26              2                          1     
+    26              3                          1     
+    26              4                          1     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        464       425        39    91.59%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_data_memory/vif --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                             rst_n           0           1       50.00 
+                            written_address[31-13]           0           0        0.00 
+
+Total Node Count     =        232 
+Toggled Node Count   =        212 
+Untoggled Node Count =         20 
+
+Toggle Coverage      =      91.59% (425 of 464 bins)
+
+=================================================================================
+=== Instance: /tb_data_memory/dut
+=== Design Unit: work.DataMemory
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         5         5         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_data_memory/dut
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/Data_Memory.v
+------------------------------------IF Branch------------------------------------
+    37                                     31396     Count coming in to IF
+    37              1                      30358     
+    39              1                        513     
+    41              1                        525     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    47                                     21462     Count coming in to IF
+    47              1                       9989     
+                                           11473     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       3         3         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /tb_data_memory/dut --
+
+  File ../rtl/Data_Memory.v
+----------------Focused Condition View-------------------
+Line       47 Item    1  ((clk_enable && write_enable) && ram_access)
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      2         2         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_data_memory/dut --
+
+  File ../rtl/Data_Memory.v
+----------------Focused Expression View-----------------
+Line       22 Item    1  (address[31:16] == 4096)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       23 Item    1  (address[31:16] == 0)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      18        18         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_data_memory/dut --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/Data_Memory.v
+    21              1                       3599     
+    22              1                       1811     
+    23              1                       1811     
+    24              1                      21294     
+    30              1                          1     
+    30              2                       8192     
+    30              3                       8192     
+    32              1                          1     
+    33              1                          1     
+    36              1                      31396     
+    38              1                      30358     
+    40              1                        513     
+    42              1                        525     
+    46              1                      21462     
+    48              1                       9989     
+    49              1                       9989     
+    50              1                       9989     
+    51              1                       9989     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        684       582       102    85.08%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_data_memory/dut --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                           i[31-0]           0           0        0.00 
+                            written_address[31-13]           0           0        0.00 
+
+Total Node Count     =        342 
+Toggled Node Count   =        291 
+Untoggled Node Count =         51 
+
+Toggle Coverage      =      85.08% (582 of 684 bins)
+
+=================================================================================
+=== Instance: /tb_data_memory
+=== Design Unit: work.tb_data_memory
+=================================================================================
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       9         9         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_data_memory --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../tb/tb_data_memory.sv
+    11              1                      42930     
+    11              2                      42929     
+    14              1                          1     
+    15              1                          3     
+    15              2                          3     
+    16              1                          1     
+    16              2                          1     
+    36              1                          1     
+    37              1                          1     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                          4         3         1    75.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_data_memory --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                             rst_n           0           1       50.00 
+
+Total Node Count     =          2 
+Toggled Node Count   =          1 
+Untoggled Node Count =          1 
+
+Toggle Coverage      =      75.00% (3 of 4 bins)
+
+=================================================================================
+=== Instance: /dm_uvm_pkg
+=== Design Unit: work.dm_uvm_pkg
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        91        34        57    37.36%
+
+================================Branch Details================================
+
+Branch Coverage for instance /dm_uvm_pkg
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../tb/tb_dm_predictor.sv
+------------------------------------IF Branch------------------------------------
+    59                                     21459     Count coming in to IF
+    59              1                      20424     
+    63              1                        511     
+    65              1                        524     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    61                                     20424     Count coming in to IF
+    61              1                      12232     
+    61              2                       8192     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    69                                     21459     Count coming in to IF
+    69              1                       9989     
+                                           11470     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    71                                      9989     Count coming in to IF
+    71              1                       1797     
+    71              2                       8192     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+  File ../tb/tb_dm_seq_item.sv
+------------------------------------IF Branch------------------------------------
+    3                                    ***0***     Count coming in to IF
+    3               1                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    3                                    ***0***     Count coming in to IF
+    3               2                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    3                                    ***0***     Count coming in to IF
+    3               3                    ***0***     
+    3               4                    ***0***     
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    3                                    ***0***     Count coming in to IF
+    3               5                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    3                                    ***0***     Count coming in to IF
+    3               6                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+
+  File ../tb/tb_dm_sequence.sv
+------------------------------------IF Branch------------------------------------
+    3                                    ***0***     Count coming in to IF
+    3               1                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    3                                    ***0***     Count coming in to IF
+    3               2                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    3                                    ***0***     Count coming in to IF
+    3               3                    ***0***     
+    3               4                    ***0***     
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    3                                    ***0***     Count coming in to IF
+    3               5                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    3                                    ***0***     Count coming in to IF
+    3               6                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    37                                   ***0***     Count coming in to IF
+    37              1                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    37                                   ***0***     Count coming in to IF
+    37              2                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    37                                   ***0***     Count coming in to IF
+    37              3                    ***0***     
+    37              4                    ***0***     
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    37                                   ***0***     Count coming in to IF
+    37              5                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    37                                   ***0***     Count coming in to IF
+    37              6                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    54                                      5000     Count coming in to IF
+    54              1                       3032     
+    55              1                        947     
+    56              1                        505     
+    57              1                        516     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    59                                       516     Count coming in to IF
+    59              1                    ***0***     
+                                             516     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    111                                     5000     Count coming in to IF
+    111             1                       2501     
+    111             2                       2499     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    122                                  ***0***     Count coming in to IF
+    122             1                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    122                                  ***0***     Count coming in to IF
+    122             2                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    122                                  ***0***     Count coming in to IF
+    122             3                    ***0***     
+    122             4                    ***0***     
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    122                                  ***0***     Count coming in to IF
+    122             5                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    122                                  ***0***     Count coming in to IF
+    122             6                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+
+  File ../tb/tb_dm_driver.sv
+------------------------------------IF Branch------------------------------------
+    13                                         1     Count coming in to IF
+    13              1                    ***0***     
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    14                                   ***0***     Count coming in to IF
+    14              1                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    37                                     21461     Count coming in to IF
+    37              1                          2     
+    40              1                      21459     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+  File ../tb/tb_dm_monitor.sv
+------------------------------------IF Branch------------------------------------
+    15                                         1     Count coming in to IF
+    15              1                    ***0***     
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    16                                   ***0***     Count coming in to IF
+    16              1                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    24                                     21464     Count coming in to IF
+    24              1                          5     
+                                           21459     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+  File ../tb/tb_dm_scoreboard.sv
+------------------------------------IF Branch------------------------------------
+    23                                     21459     Count coming in to IF
+    23              1                      21459     
+    26              1                    ***0***     
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    28                                   ***0***     Count coming in to IF
+    28              1                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    38                                         1     Count coming in to IF
+    38              1                    ***0***     
+                                               1     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    39                                   ***0***     Count coming in to IF
+    39              1                    ***0***     
+                                         ***0***     All False Count
+Branch totals: 0 hits of 2 branches = 0.00%
+
+------------------------------------IF Branch------------------------------------
+    43                                         1     Count coming in to IF
+    43              1                          1     
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+  File ../tb/tb_dm_coverage.sv
+------------------------------------IF Branch------------------------------------
+    47                                     21459     Count coming in to IF
+    47              1                      20424     
+    48              1                       1035     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    48                                      1035     Count coming in to IF
+    48              2                        511     
+    48              3                        524     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    50                                     21459     Count coming in to IF
+    50              1                      20424     
+    50              2                       1035     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    63                                         1     Count coming in to IF
+    63              1                          1     
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+  File ../tb/tb_dm_agent.sv
+------------------------------------IF Branch------------------------------------
+    16                                         1     Count coming in to IF
+    16              1                          1     
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    24                                         1     Count coming in to IF
+    24              1                          1     
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                      20         9        11    45.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /dm_uvm_pkg --
+
+  File ../tb/tb_dm_predictor.sv
+----------------Focused Condition View-------------------
+Line       69 Item    1  (i.clk_enable && i.write_enable && in_ram(i.address))
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+
+----------------Focused Condition View-------------------
+Line       3 Item    1  (name != 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  (name != 0)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (name != 0)_0         -                             
+  Row   2:    ***0***  (name != 0)_1         -                             
+
+----------------Focused Condition View-------------------
+Line       3 Item    2  (tmp_data__ != null)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (tmp_data__ != null)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:    ***0***  (tmp_data__ != null)_0  -                             
+  Row   2:    ***0***  (tmp_data__ != null)_1  -                             
+
+
+----------------Focused Condition View-------------------
+Line       3 Item    1  (name != 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  (name != 0)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (name != 0)_0         -                             
+  Row   2:    ***0***  (name != 0)_1         -                             
+
+----------------Focused Condition View-------------------
+Line       3 Item    2  (tmp_data__ != null)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (tmp_data__ != null)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:    ***0***  (tmp_data__ != null)_0  -                             
+  Row   2:    ***0***  (tmp_data__ != null)_1  -                             
+
+----------------Focused Condition View-------------------
+Line       37 Item    1  (name != 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  (name != 0)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (name != 0)_0         -                             
+  Row   2:    ***0***  (name != 0)_1         -                             
+
+----------------Focused Condition View-------------------
+Line       37 Item    2  (tmp_data__ != null)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (tmp_data__ != null)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:    ***0***  (tmp_data__ != null)_0  -                             
+  Row   2:    ***0***  (tmp_data__ != null)_1  -                             
+
+----------------Focused Condition View-------------------
+Line       54 Item    1  (p < 60)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       55 Item    1  (p < 80)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       56 Item    1  (p < 90)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       59 Item    1  (a[31:16] == 4096)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+          Input Term   Covered  Reason for no coverage   Hint
+         -----------  --------  -----------------------  --------------
+  (a[31:16] == 4096)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (a[31:16] == 4096)_0  -                             
+  Row   2:    ***0***  (a[31:16] == 4096)_1  -                             
+
+----------------Focused Condition View-------------------
+Line       122 Item    1  (name != 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+  (name != 0)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (name != 0)_0         -                             
+  Row   2:    ***0***  (name != 0)_1         -                             
+
+----------------Focused Condition View-------------------
+Line       122 Item    2  (tmp_data__ != null)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage   Hint
+           -----------  --------  -----------------------  --------------
+  (tmp_data__ != null)         N  No hits                  Hit '_0' and '_1'
+
+     Rows:       Hits  FEC Target              Non-masking condition(s)      
+ ---------  ---------  --------------------    -------------------------     
+  Row   1:    ***0***  (tmp_data__ != null)_0  -                             
+  Row   2:    ***0***  (tmp_data__ != null)_1  -                             
+
+
+----------------Focused Condition View-------------------
+Line       37 Item    1  (this.super.req == null)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+----------------Focused Condition View-------------------
+Line       24 Item    1  (this.vif.mon_cb.valid !== 1'b1)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+----------------Focused Condition View-------------------
+Line       23 Item    1  (t.out === exp)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+       Input Term   Covered  Reason for no coverage   Hint
+      -----------  --------  -----------------------  --------------
+  (t.out === exp)         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  (t.out === exp)_0     -                             
+  Row   2:          1  (t.out === exp)_1     -                             
+
+----------------Focused Condition View-------------------
+Line       38 Item    1  ((this.pass_count + this.fail_count) == 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+                                  Input Term   Covered  Reason for no coverage   Hint
+                                 -----------  --------  -----------------------  --------------
+  ((this.pass_count + this.fail_count) == 0)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target                                    Non-masking condition(s)      
+ ---------  ---------  --------------------                          -------------------------     
+  Row   1:          1  ((this.pass_count + this.fail_count) == 0)_0  -                             
+  Row   2:    ***0***  ((this.pass_count + this.fail_count) == 0)_1  -                             
+
+
+----------------Focused Condition View-------------------
+Line       50 Item    1  (region == 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+
+
+
+
+Covergroup Coverage:
+    Covergroups                      1        na        na   100.00%
+        Coverpoints/Crosses          9        na        na        na
+            Covergroup Bins         47        47         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /dm_uvm_pkg/dm_coverage/cg                      100.00%        100          -    Covered              
+    covered/total bins:                                    47         47          -                      
+    missing/total bins:                                     0         47          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_region                              100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin ram                                         20424          1          -    Covered              
+        bin rom                                           511          1          -    Covered              
+        bin unmapped                                      524          1          -    Covered              
+    Coverpoint cp_we                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rd                                          10723          1          -    Covered              
+        bin wr                                          10736          1          -    Covered              
+    Coverpoint cp_ce                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin off                                           515          1          -    Covered              
+        bin on                                          20944          1          -    Covered              
+    Coverpoint cp_mask                                100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin m[0]                                           53          1          -    Covered              
+        bin m[1]                                           53          1          -    Covered              
+        bin m[2]                                           54          1          -    Covered              
+        bin m[3]                                           43          1          -    Covered              
+        bin m[4]                                           59          1          -    Covered              
+        bin m[5]                                           41          1          -    Covered              
+        bin m[6]                                           49          1          -    Covered              
+        bin m[7]                                           51          1          -    Covered              
+        bin m[8]                                           53          1          -    Covered              
+        bin m[9]                                           59          1          -    Covered              
+        bin m[10]                                          65          1          -    Covered              
+        bin m[11]                                          56          1          -    Covered              
+        bin m[12]                                          48          1          -    Covered              
+        bin m[13]                                          60          1          -    Covered              
+        bin m[14]                                          63          1          -    Covered              
+        bin m[15]                                        9182          1          -    Covered              
+    Coverpoint cp_pos                                 100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin first                                         208          1          -    Covered              
+        bin mid                                         20212          1          -    Covered              
+        bin last                                            4          1          -    Covered              
+    Coverpoint cp_boundary                            100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin b[0]                                            2          1          -    Covered              
+        bin b[65532]                                        2          1          -    Covered              
+        bin b[65536]                                        2          1          -    Covered              
+        bin b[268435452]                                    2          1          -    Covered              
+        bin b[268435456]                                   55          1          -    Covered              
+        bin b[268468220]                                    3          1          -    Covered              
+        bin b[268500992]                                    2          1          -    Covered              
+        default bin other                               21391                     -    Occurred             
+    Coverpoint cp_raw                                 100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin hit                                            50          1          -    Covered              
+    Coverpoint cp_waw                                 100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin hit                                            47          1          -    Covered              
+    Cross cx_region_op                                100.00%        100          -    Covered              
+        covered/total bins:                                12         12          -                      
+        missing/total bins:                                 0         12          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <unmapped,wr,on>                          240          1          -    Covered              
+            bin <rom,wr,on>                               232          1          -    Covered              
+            bin <ram,wr,on>                              9989          1          -    Covered              
+            bin <unmapped,rd,on>                          230          1          -    Covered              
+            bin <rom,rd,on>                               230          1          -    Covered              
+            bin <ram,rd,on>                             10023          1          -    Covered              
+            bin <unmapped,wr,off>                          23          1          -    Covered              
+            bin <rom,wr,off>                               24          1          -    Covered              
+            bin <ram,wr,off>                              228          1          -    Covered              
+            bin <unmapped,rd,off>                          31          1          -    Covered              
+            bin <rom,rd,off>                               25          1          -    Covered              
+            bin <ram,rd,off>                              184          1          -    Covered              
+ Covergroup instance dm_cg                            100.00%        100          -    Covered              
+    covered/total bins:                                    47         47          -                      
+    missing/total bins:                                     0         47          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_region                              100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin ram                                         20424          1          -    Covered              
+        bin rom                                           511          1          -    Covered              
+        bin unmapped                                      524          1          -    Covered              
+    Coverpoint cp_we                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rd                                          10723          1          -    Covered              
+        bin wr                                          10736          1          -    Covered              
+    Coverpoint cp_ce                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin off                                           515          1          -    Covered              
+        bin on                                          20944          1          -    Covered              
+    Coverpoint cp_mask                                100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin m[0]                                           53          1          -    Covered              
+        bin m[1]                                           53          1          -    Covered              
+        bin m[2]                                           54          1          -    Covered              
+        bin m[3]                                           43          1          -    Covered              
+        bin m[4]                                           59          1          -    Covered              
+        bin m[5]                                           41          1          -    Covered              
+        bin m[6]                                           49          1          -    Covered              
+        bin m[7]                                           51          1          -    Covered              
+        bin m[8]                                           53          1          -    Covered              
+        bin m[9]                                           59          1          -    Covered              
+        bin m[10]                                          65          1          -    Covered              
+        bin m[11]                                          56          1          -    Covered              
+        bin m[12]                                          48          1          -    Covered              
+        bin m[13]                                          60          1          -    Covered              
+        bin m[14]                                          63          1          -    Covered              
+        bin m[15]                                        9182          1          -    Covered              
+    Coverpoint cp_pos                                 100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin first                                         208          1          -    Covered              
+        bin mid                                         20212          1          -    Covered              
+        bin last                                            4          1          -    Covered              
+    Coverpoint cp_boundary                            100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin b[0]                                            2          1          -    Covered              
+        bin b[65532]                                        2          1          -    Covered              
+        bin b[65536]                                        2          1          -    Covered              
+        bin b[268435452]                                    2          1          -    Covered              
+        bin b[268435456]                                   55          1          -    Covered              
+        bin b[268468220]                                    3          1          -    Covered              
+        bin b[268500992]                                    2          1          -    Covered              
+        default bin other                               21391                     -    Occurred             
+    Coverpoint cp_raw                                 100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin hit                                            50          1          -    Covered              
+    Coverpoint cp_waw                                 100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin hit                                            47          1          -    Covered              
+    Cross cx_region_op                                100.00%        100          -    Covered              
+        covered/total bins:                                12         12          -                      
+        missing/total bins:                                 0         12          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <unmapped,wr,on>                          240          1          -    Covered              
+            bin <rom,wr,on>                               232          1          -    Covered              
+            bin <ram,wr,on>                              9989          1          -    Covered              
+            bin <unmapped,rd,on>                          230          1          -    Covered              
+            bin <rom,rd,on>                               230          1          -    Covered              
+            bin <ram,rd,on>                             10023          1          -    Covered              
+            bin <unmapped,wr,off>                          23          1          -    Covered              
+            bin <rom,wr,off>                               24          1          -    Covered              
+            bin <ram,wr,off>                              228          1          -    Covered              
+            bin <unmapped,rd,off>                          31          1          -    Covered              
+            bin <rom,rd,off>                               25          1          -    Covered              
+            bin <ram,rd,off>                              184          1          -    Covered              
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                     10        10         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /dm_uvm_pkg --
+
+  File ../tb/tb_dm_coverage.sv
+----------------Focused Expression View-----------------
+Line       49 Item    1  ((i.clk_enable && i.write_enable) && (region == 0))
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       51 Item    1  (this.prev_eff && (region == 0) && (widx == this.prev_widx))
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       52 Item    1  (same && ~i.write_enable)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       53 Item    1  (same && eff)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                     231       155        76    67.09%
+
+================================Statement Details================================
+
+Statement Coverage for instance /dm_uvm_pkg --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../tb/tb_dm_predictor.sv
+    55              1                      21459     
+    56              1                      21459     
+    57              1                      21459     
+    60              1                      20424     
+    61              1                      20424     
+    64              1                        511     
+    66              1                        524     
+    70              1                       9989     
+    71              1                       9989     
+    72              1                       9989     
+    74              1                       9989     
+    75              1                       9989     
+    76              1                       9989     
+    77              1                       9989     
+    80              1                      21459     
+  File ../tb/tb_dm_seq_item.sv
+    3               1                    ***0***     
+    3               2                    ***0***     
+    3               3                    ***0***     
+    3               4                    ***0***     
+    3               5                    ***0***     
+    3               6                      21459     
+    3               7                    ***0***     
+    3               8                    ***0***     
+    3               9                    ***0***     
+    3              10                    ***0***     
+    9               1                      42918     
+    13              1                    ***0***     
+  File ../tb/tb_dm_sequence.sv
+    3               1                    ***0***     
+    3               2                    ***0***     
+    3               3                    ***0***     
+    3               4                    ***0***     
+    3               5                    ***0***     
+    3               6                    ***0***     
+    3               7                    ***0***     
+    3               8                    ***0***     
+    3               9                    ***0***     
+    3              10                    ***0***     
+    8               1                          1     
+    13              1                      21459     
+    14              1                      21459     
+    15              1                      21459     
+    16              1                      21459     
+    17              1                      21459     
+    18              1                      21459     
+    19              1                      21459     
+    20              1                      21459     
+    21              1                      21459     
+    25              1                       8235     
+    29              1                       8221     
+    37              1                    ***0***     
+    37              2                    ***0***     
+    37              3                    ***0***     
+    37              4                    ***0***     
+    37              5                    ***0***     
+    37              6                          1     
+    37              7                    ***0***     
+    37              8                    ***0***     
+    37              9                    ***0***     
+    37             10                    ***0***     
+    39              1                          1     
+    47              1                          1     
+    52              1                       5000     
+    54              1                       3032     
+    55              1                        947     
+    56              1                        505     
+    58              1                        516     
+    59              1                    ***0***     
+    61              1                       5000     
+    68              1                          1     
+    69              1                          1     
+    72              1                          1     
+    72              2                         16     
+    73              1                         16     
+    74              1                         16     
+    75              1                         16     
+    79              1                          8     
+    80              1                          7     
+    81              1                          7     
+    85              1                          1     
+    86              1                          1     
+    87              1                          1     
+    88              1                          1     
+    89              1                          1     
+    90              1                          1     
+    91              1                          1     
+    94              1                          1     
+    95              1                          1     
+    96              1                          1     
+    97              1                          1     
+    100             1                          1     
+    100             2                       8192     
+    101             1                       8192     
+    102             1                          1     
+    102             2                       8192     
+    103             1                       8192     
+    106             1                       5000     
+    107             1                       5000     
+    108             1                       5000     
+    122             1                    ***0***     
+    122             2                    ***0***     
+    122             3                    ***0***     
+    122             4                    ***0***     
+    122             5                    ***0***     
+    122             6                    ***0***     
+    122             7                    ***0***     
+    122             8                    ***0***     
+    122             9                    ***0***     
+    122            10                    ***0***     
+    125             1                    ***0***     
+    129             1                    ***0***     
+    130             1                    ***0***     
+    131             1                    ***0***     
+    132             1                    ***0***     
+    133             1                    ***0***     
+  File ../tb/tb_dm_driver.sv
+    3               1                    ***0***     
+    3               2                    ***0***     
+    3               3                    ***0***     
+    8               1                          1     
+    12              1                          1     
+    14              1                    ***0***     
+    20              1                          3     
+    21              1                          3     
+    22              1                          3     
+    23              1                          3     
+    24              1                          3     
+    25              1                          3     
+    26              1                          3     
+    30              1                          1     
+    31              1                          1     
+    33              1                          1     
+    34              1                      21462     
+    35              1                      21461     
+    38              1                          2     
+    41              1                      21459     
+    42              1                      21459     
+    43              1                      21459     
+    44              1                      21459     
+    45              1                      21459     
+    46              1                      21459     
+    47              1                      21459     
+    48              1                      21459     
+  File ../tb/tb_dm_monitor.sv
+    3               1                    ***0***     
+    3               2                    ***0***     
+    3               3                    ***0***     
+    9               1                          1     
+    13              1                          1     
+    14              1                          1     
+    16              1                    ***0***     
+    22              1                          1     
+    23              1                      21465     
+    24              1                          5     
+    26              1                      21459     
+    28              1                      21459     
+    29              1                      21459     
+    30              1                      21459     
+    31              1                      21459     
+    32              1                      21459     
+    33              1                      21459     
+    35              1                      21459     
+    36              1                      21459     
+    37              1                      21459     
+    38              1                      21459     
+    40              1                      21459     
+  File ../tb/tb_dm_scoreboard.sv
+    3               1                    ***0***     
+    3               2                    ***0***     
+    3               3                    ***0***     
+    10              1                          1     
+    14              1                          1     
+    15              1                          1     
+    16              1                          1     
+    21              1                      21459     
+    24              1                      21459     
+    27              1                    ***0***     
+    28              1                    ***0***     
+    37              1                          1     
+    39              1                    ***0***     
+    43              1                          1     
+  File ../tb/tb_dm_coverage.sv
+    3               1                    ***0***     
+    3               2                    ***0***     
+    3               3                    ***0***     
+    41              1                          1     
+    42              1                          1     
+    46              1                      21459     
+    47              1                      21459     
+    49              1                      21459     
+    50              1                      21459     
+    51              1                      21459     
+    52              1                      21459     
+    53              1                      21459     
+    55              1                      21459     
+    58              1                      21459     
+    59              1                      21459     
+    63              1                          1     
+  File ../tb/tb_dm_agent.sv
+    3               1                    ***0***     
+    3               2                    ***0***     
+    3               3                    ***0***     
+    10              1                          1     
+    14              1                          1     
+    15              1                          1     
+    17              1                          1     
+    18              1                          1     
+    23              1                          1     
+    25              1                          1     
+  File ../tb/tb_dm_env.sv
+    3               1                    ***0***     
+    3               2                    ***0***     
+    3               3                    ***0***     
+    10              1                          1     
+    14              1                          1     
+    15              1                          1     
+    16              1                          1     
+    17              1                          1     
+    21              1                          1     
+    22              1                          1     
+    23              1                          1     
+  File ../tb/tb_dm_test.sv
+    3               1                    ***0***     
+    3               2                    ***0***     
+    3               3                          1     
+    8               1                          1     
+    12              1                          1     
+    13              1                          1     
+    17              1                          1     
+    21              1                          1     
+    22              1                          1     
+    23              1                          1     
+    24              1                          1     
+    25              1                          1     
+    32              1                    ***0***     
+    32              2                    ***0***     
+    32              3                    ***0***     
+    35              1                    ***0***     
+    39              1                    ***0***     
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /dm_uvm_pkg/dm_coverage/cg                      100.00%        100          -    Covered              
+    covered/total bins:                                    47         47          -                      
+    missing/total bins:                                     0         47          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_region                              100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin ram                                         20424          1          -    Covered              
+        bin rom                                           511          1          -    Covered              
+        bin unmapped                                      524          1          -    Covered              
+    Coverpoint cp_we                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rd                                          10723          1          -    Covered              
+        bin wr                                          10736          1          -    Covered              
+    Coverpoint cp_ce                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin off                                           515          1          -    Covered              
+        bin on                                          20944          1          -    Covered              
+    Coverpoint cp_mask                                100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin m[0]                                           53          1          -    Covered              
+        bin m[1]                                           53          1          -    Covered              
+        bin m[2]                                           54          1          -    Covered              
+        bin m[3]                                           43          1          -    Covered              
+        bin m[4]                                           59          1          -    Covered              
+        bin m[5]                                           41          1          -    Covered              
+        bin m[6]                                           49          1          -    Covered              
+        bin m[7]                                           51          1          -    Covered              
+        bin m[8]                                           53          1          -    Covered              
+        bin m[9]                                           59          1          -    Covered              
+        bin m[10]                                          65          1          -    Covered              
+        bin m[11]                                          56          1          -    Covered              
+        bin m[12]                                          48          1          -    Covered              
+        bin m[13]                                          60          1          -    Covered              
+        bin m[14]                                          63          1          -    Covered              
+        bin m[15]                                        9182          1          -    Covered              
+    Coverpoint cp_pos                                 100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin first                                         208          1          -    Covered              
+        bin mid                                         20212          1          -    Covered              
+        bin last                                            4          1          -    Covered              
+    Coverpoint cp_boundary                            100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin b[0]                                            2          1          -    Covered              
+        bin b[65532]                                        2          1          -    Covered              
+        bin b[65536]                                        2          1          -    Covered              
+        bin b[268435452]                                    2          1          -    Covered              
+        bin b[268435456]                                   55          1          -    Covered              
+        bin b[268468220]                                    3          1          -    Covered              
+        bin b[268500992]                                    2          1          -    Covered              
+        default bin other                               21391                     -    Occurred             
+    Coverpoint cp_raw                                 100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin hit                                            50          1          -    Covered              
+    Coverpoint cp_waw                                 100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin hit                                            47          1          -    Covered              
+    Cross cx_region_op                                100.00%        100          -    Covered              
+        covered/total bins:                                12         12          -                      
+        missing/total bins:                                 0         12          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <unmapped,wr,on>                          240          1          -    Covered              
+            bin <rom,wr,on>                               232          1          -    Covered              
+            bin <ram,wr,on>                              9989          1          -    Covered              
+            bin <unmapped,rd,on>                          230          1          -    Covered              
+            bin <rom,rd,on>                               230          1          -    Covered              
+            bin <ram,rd,on>                             10023          1          -    Covered              
+            bin <unmapped,wr,off>                          23          1          -    Covered              
+            bin <rom,wr,off>                               24          1          -    Covered              
+            bin <ram,wr,off>                              228          1          -    Covered              
+            bin <unmapped,rd,off>                          31          1          -    Covered              
+            bin <rom,rd,off>                               25          1          -    Covered              
+            bin <ram,rd,off>                              184          1          -    Covered              
+ Covergroup instance dm_cg                            100.00%        100          -    Covered              
+    covered/total bins:                                    47         47          -                      
+    missing/total bins:                                     0         47          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint cp_region                              100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin ram                                         20424          1          -    Covered              
+        bin rom                                           511          1          -    Covered              
+        bin unmapped                                      524          1          -    Covered              
+    Coverpoint cp_we                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin rd                                          10723          1          -    Covered              
+        bin wr                                          10736          1          -    Covered              
+    Coverpoint cp_ce                                  100.00%        100          -    Covered              
+        covered/total bins:                                 2          2          -                      
+        missing/total bins:                                 0          2          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin off                                           515          1          -    Covered              
+        bin on                                          20944          1          -    Covered              
+    Coverpoint cp_mask                                100.00%        100          -    Covered              
+        covered/total bins:                                16         16          -                      
+        missing/total bins:                                 0         16          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin m[0]                                           53          1          -    Covered              
+        bin m[1]                                           53          1          -    Covered              
+        bin m[2]                                           54          1          -    Covered              
+        bin m[3]                                           43          1          -    Covered              
+        bin m[4]                                           59          1          -    Covered              
+        bin m[5]                                           41          1          -    Covered              
+        bin m[6]                                           49          1          -    Covered              
+        bin m[7]                                           51          1          -    Covered              
+        bin m[8]                                           53          1          -    Covered              
+        bin m[9]                                           59          1          -    Covered              
+        bin m[10]                                          65          1          -    Covered              
+        bin m[11]                                          56          1          -    Covered              
+        bin m[12]                                          48          1          -    Covered              
+        bin m[13]                                          60          1          -    Covered              
+        bin m[14]                                          63          1          -    Covered              
+        bin m[15]                                        9182          1          -    Covered              
+    Coverpoint cp_pos                                 100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin first                                         208          1          -    Covered              
+        bin mid                                         20212          1          -    Covered              
+        bin last                                            4          1          -    Covered              
+    Coverpoint cp_boundary                            100.00%        100          -    Covered              
+        covered/total bins:                                 7          7          -                      
+        missing/total bins:                                 0          7          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin b[0]                                            2          1          -    Covered              
+        bin b[65532]                                        2          1          -    Covered              
+        bin b[65536]                                        2          1          -    Covered              
+        bin b[268435452]                                    2          1          -    Covered              
+        bin b[268435456]                                   55          1          -    Covered              
+        bin b[268468220]                                    3          1          -    Covered              
+        bin b[268500992]                                    2          1          -    Covered              
+        default bin other                               21391                     -    Occurred             
+    Coverpoint cp_raw                                 100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin hit                                            50          1          -    Covered              
+    Coverpoint cp_waw                                 100.00%        100          -    Covered              
+        covered/total bins:                                 1          1          -                      
+        missing/total bins:                                 0          1          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin hit                                            47          1          -    Covered              
+    Cross cx_region_op                                100.00%        100          -    Covered              
+        covered/total bins:                                12         12          -                      
+        missing/total bins:                                 0         12          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <unmapped,wr,on>                          240          1          -    Covered              
+            bin <rom,wr,on>                               232          1          -    Covered              
+            bin <ram,wr,on>                              9989          1          -    Covered              
+            bin <unmapped,rd,on>                          230          1          -    Covered              
+            bin <rom,rd,on>                               230          1          -    Covered              
+            bin <ram,rd,on>                             10023          1          -    Covered              
+            bin <unmapped,wr,off>                          23          1          -    Covered              
+            bin <rom,wr,off>                               24          1          -    Covered              
+            bin <ram,wr,off>                              228          1          -    Covered              
+            bin <unmapped,rd,off>                          31          1          -    Covered              
+            bin <rom,rd,off>                               25          1          -    Covered              
+            bin <ram,rd,off>                              184          1          -    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass     Vacuous    Disable    Attempt     Active Peak Active ATV
+                                                  Count        Count    Count      Count      Count       Count  Count          
+--------------------------------------------------------------------------------------------------------------------------------
+/tb_data_memory/vif/a_outputs_known
+                     ../tb/tb_dm_if.sv(30)              0          1
+/tb_data_memory/vif/a_rom_addr_passthru
+                     ../tb/tb_dm_if.sv(35)              0          1
+
+Total Coverage By Instance (filtered view): 78.91%
+
+End time: 01:09:02 on Dec 25,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

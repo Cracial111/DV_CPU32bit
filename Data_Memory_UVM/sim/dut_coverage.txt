@@ -1,0 +1,124 @@
+QuestaSim-64 vcover 2021.2_1 Coverage Utility 2021.05 May 15 2021
+Start time: 01:20:51 on Dec 25,2026
+vcover report -details -instance=/tb_data_memory/dut coverage.ucdb 
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /tb_data_memory/dut
+=== Design Unit: work.DataMemory
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         5         5         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /tb_data_memory/dut
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/Data_Memory.v
+------------------------------------IF Branch------------------------------------
+    37                                     31396     Count coming in to IF
+    37              1                      30358     
+    39              1                        513     
+    41              1                        525     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    47                                     21462     Count coming in to IF
+    47              1                       9989     
+                                           11473     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       3         3         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /tb_data_memory/dut --
+
+  File ../rtl/Data_Memory.v
+----------------Focused Condition View-------------------
+Line       47 Item    1  ((clk_enable && write_enable) && ram_access)
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      2         2         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /tb_data_memory/dut --
+
+  File ../rtl/Data_Memory.v
+----------------Focused Expression View-----------------
+Line       22 Item    1  (address[31:16] == 4096)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       23 Item    1  (address[31:16] == 0)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      18        18         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /tb_data_memory/dut --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/Data_Memory.v
+    21              1                       3599     
+    22              1                       1811     
+    23              1                       1811     
+    24              1                      21294     
+    30              1                          1     
+    30              2                       8192     
+    30              3                       8192     
+    32              1                          1     
+    33              1                          1     
+    36              1                      31396     
+    38              1                      30358     
+    40              1                        513     
+    42              1                        525     
+    46              1                      21462     
+    48              1                       9989     
+    49              1                       9989     
+    50              1                       9989     
+    51              1                       9989     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        684       582       102    85.08%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /tb_data_memory/dut --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                           i[31-0]           0           0        0.00 
+                            written_address[31-13]           0           0        0.00 
+
+Total Node Count     =        342 
+Toggled Node Count   =        291 
+Untoggled Node Count =         51 
+
+Toggle Coverage      =      85.08% (582 of 684 bins)
+
+
+Total Coverage By Instance (filtered view): 97.01%
+
+End time: 01:20:51 on Dec 25,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
