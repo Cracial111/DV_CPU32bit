@@ -1,0 +1,293 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: ../modules/ALU_Controller.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           42        40         2     95.23
+
+================================Statement Details================================
+
+Statement Coverage for file ../modules/ALU_Controller.v --
+
+    1                                                `include "modules/headers/alu_op.vh"
+    2                                                `include "modules/headers/branch.vh"
+    3                                                `include "modules/headers/csr.vh"
+    4                                                `include "modules/headers/itype.vh"
+    5                                                `include "modules/headers/opcode.vh"
+    6                                                `include "modules/headers/rtype.vh"
+    7                                                
+    8                                                module ALU_Controller (
+    9                                                    input [6:0] opcode,        		// opcode
+    10                                               	input [2:0] funct3,				// funct3
+    11                                                   input funct7_5,					// 5th index of funct7 (starting from 0th index)
+    12                                                   input imm_10,					// 10th index of imm (starting from 0th index)
+    13                                               	
+    14                                                   output reg [3:0] alu_op		// ALU operation signal
+    15                                               );
+    16                                               
+    17              1                        997         always @(*) begin
+    18                                                       case (opcode)
+    19                                               			`OPCODE_AUIPC: begin
+    20              1                         70     				alu_op = `ALU_OP_ADD;
+    21                                               			end
+    22                                               			`OPCODE_JAL: begin
+    23              1                         64     				alu_op = `ALU_OP_ADD;
+    24                                               			end
+    25                                               			`OPCODE_JALR: begin
+    26              1                        102     				alu_op = `ALU_OP_ADD; // JALR instruction requires addition
+    27                                               			end
+    28                                               			`OPCODE_BRANCH: begin
+    29                                               				case (funct3)
+    30                                               					`BRANCH_BEQ: begin
+    31              1                         17     						alu_op = `ALU_OP_SUB; // If subtraction result is zero, equal
+    32                                               					end
+    33                                               					`BRANCH_BNE: begin
+    34              1                         26     						alu_op = `ALU_OP_SUB; // If subtraction result is not zero, not equal
+    35                                               					end
+    36                                               					`BRANCH_BLT: begin
+    37              1                         16     						alu_op = `ALU_OP_SLT; // If SLT result is not zero, less
+    38                                               					end
+    39                                               					`BRANCH_BGE: begin
+    40              1                         34     						alu_op = `ALU_OP_SLT; // If SLT result is zero, greater or equal
+    41                                               					end
+    42                                               					`BRANCH_BLTU: begin
+    43              1                         25     						alu_op = `ALU_OP_SLTU; // If SLTU result is not zero, less (unsigned)
+    44                                               					end
+    45                                               					`BRANCH_BGEU: begin
+    46              1                         18     						alu_op = `ALU_OP_SLTU; // If SLTU result is zero, greater or equal (unsigned)
+    47                                               					end
+    48                                               					default: begin
+    49              1                         10     					   alu_op = `ALU_OP_NOP;
+    50                                               					end
+    51                                               				endcase
+    52                                               			end
+    53                                               			`OPCODE_LOAD: begin
+    54              1                         83     				alu_op = `ALU_OP_ADD; // Every load instruction requires addition
+    55                                               			end
+    56                                               			`OPCODE_STORE: begin
+    57              1                         97     				alu_op = `ALU_OP_ADD; // Every store instruction requires addition
+    58                                               			end
+    59                                               			`OPCODE_ITYPE: begin
+    60                                               				case (funct3)
+    61                                               					`ITYPE_ADDI: begin
+    62              1                         19     						alu_op = `ALU_OP_ADD;
+    63                                               					end
+    64                                               					`ITYPE_SLLI: begin
+    65              1                         17     						alu_op = `ALU_OP_SLL;
+    66                                               					end
+    67                                               					`ITYPE_SLTI: begin
+    68              1                         17     						alu_op = `ALU_OP_SLT;
+    69                                               					end
+    70                                               					`ITYPE_SLTIU: begin
+    71              1                         21     						alu_op = `ALU_OP_SLTU;
+    72                                               					end
+    73                                               					`ITYPE_XORI: begin
+    74              1                         21     						alu_op = `ALU_OP_XOR;
+    75                                               					end
+    76                                               					`ITYPE_SRXI: begin // srli or srai
+    77                                               						if (imm_10) begin
+    78              1                         10     							alu_op = `ALU_OP_SRA; // srai : imm[10] = 1
+    79                                               						end
+    80                                               						else begin
+    81              1                          5     							alu_op = `ALU_OP_SRL; // srli : imm[10] = 0
+    82                                               						end
+    83                                               					end
+    84                                               					`ITYPE_ORI: begin
+    85              1                         20     						alu_op = `ALU_OP_OR; // ori : 110 ; - 
+    86                                               					end
+    87                                               					`ITYPE_ANDI: begin
+    88              1                         10     						alu_op = `ALU_OP_AND; // andi : 111 ; -
+    89                                               					end
+    90                                               					default: begin
+    91              1                    ***0***     					   alu_op = `ALU_OP_NOP;
+    92                                               					end
+    93                                               				endcase
+    94                                               			end
+    95                                               			`OPCODE_RTYPE: begin
+    96                                                               case (funct3)
+    97                                               					`RTYPE_ADDSUB: begin // add or sub
+    98                                               						if (funct7_5) begin
+    99              1                          8     							alu_op = `ALU_OP_SUB; // sub : funct7 = 0100000
+    100                                              						end
+    101                                              						else begin
+    102             1                         12     							alu_op = `ALU_OP_ADD; // add : funct7 = 0000000 
+    103                                              						end
+    104                                              					end
+    105                                              					`RTYPE_SLL: begin 
+    106             1                         15     						alu_op = `ALU_OP_SLL;
+    107                                              					end
+    108                                              					`RTYPE_SLT: begin 
+    109             1                         23     						alu_op = `ALU_OP_SLT;
+    110                                              					end
+    111                                              					`RTYPE_SLTU: begin
+    112             1                         28     						alu_op = `ALU_OP_SLTU;
+    113                                              					end
+    114                                              					`RTYPE_XOR: begin
+    115             1                         17     						alu_op = `ALU_OP_XOR;
+    116                                              					end
+    117                                              					`RTYPE_SR: begin // srl or sra
+    118                                              						if (funct7_5) begin
+    119             1                         10     							alu_op = `ALU_OP_SRA; // sra : funct7 = 0100000
+    120                                              						end
+    121                                              						else begin
+    122             1                          6     							alu_op = `ALU_OP_SRL; // srl : funct7 = 0000000
+    123                                              						end
+    124                                              					end
+    125                                              					`RTYPE_OR: begin
+    126             1                         13     						alu_op = `ALU_OP_OR;
+    127                                              					end
+    128                                              					`RTYPE_AND: begin
+    129             1                         15     						alu_op = `ALU_OP_AND;
+    130                                              					end
+    131                                              					default: begin
+    132             1                    ***0***     					   alu_op = `ALU_OP_NOP;
+    133                                                                  end
+    134                                              				endcase
+    135                                                          end
+    136                                              			`OPCODE_ENVIRONMENT: begin
+    137                                              				case (funct3)
+    138                                              					`CSR_CSRRW: begin
+    139             1                         14     						alu_op = `ALU_OP_BPA;
+    140                                              					end
+    141                                              					`CSR_CSRRS: begin
+    142             1                          6     						alu_op = `ALU_OP_OR;
+    143                                              					end
+    144                                              					`CSR_CSRRC: begin
+    145             1                         21     						alu_op = `ALU_OP_ABJ;
+    146                                              					end
+    147                                              					`CSR_CSRRWI: begin
+    148             1                         19     						alu_op = `ALU_OP_BPA;
+    149                                              					end
+    150                                              					`CSR_CSRRSI: begin
+    151             1                         15     						alu_op = `ALU_OP_OR;
+    152                                              					end
+    153                                              					`CSR_CSRRCI: begin
+    154             1                          8     						alu_op = `ALU_OP_ABJ;
+    155                                              					end
+    156                                              					default: begin
+    157             1                         15     						alu_op = `ALU_OP_NOP;
+    158                                              					end
+    159                                              				endcase
+    160                                              			end
+    161                                              			default: begin
+    162             1                         50     				alu_op = `ALU_OP_NOP;
+    163                                              			end
+    164                                                      endcase
+    165                                                  end
+    166                                              
+    167                                              endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        48        46         2     95.83
+
+================================Branch Details================================
+
+Branch Coverage for file ../modules/ALU_Controller.v --
+
+------------------------------------CASE Branch------------------------------------
+    18                                       997     Count coming in to CASE
+    19              1                         70     			`OPCODE_AUIPC: begin
+    22              1                         64     			`OPCODE_JAL: begin
+    25              1                        102     			`OPCODE_JALR: begin
+    28              1                        146     			`OPCODE_BRANCH: begin
+    53              1                         83     			`OPCODE_LOAD: begin
+    56              1                         97     			`OPCODE_STORE: begin
+    59              1                        140     			`OPCODE_ITYPE: begin
+    95              1                        147     			`OPCODE_RTYPE: begin
+    136             1                         98     			`OPCODE_ENVIRONMENT: begin
+    161             1                         50     			default: begin
+Branch totals: 10 hits of 10 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    29                                       146     Count coming in to CASE
+    30              1                         17     					`BRANCH_BEQ: begin
+    33              1                         26     					`BRANCH_BNE: begin
+    36              1                         16     					`BRANCH_BLT: begin
+    39              1                         34     					`BRANCH_BGE: begin
+    42              1                         25     					`BRANCH_BLTU: begin
+    45              1                         18     					`BRANCH_BGEU: begin
+    48              1                         10     					default: begin
+Branch totals: 7 hits of 7 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    60                                       140     Count coming in to CASE
+    61              1                         19     					`ITYPE_ADDI: begin
+    64              1                         17     					`ITYPE_SLLI: begin
+    67              1                         17     					`ITYPE_SLTI: begin
+    70              1                         21     					`ITYPE_SLTIU: begin
+    73              1                         21     					`ITYPE_XORI: begin
+    76              1                         15     					`ITYPE_SRXI: begin // srli or srai
+    84              1                         20     					`ITYPE_ORI: begin
+    87              1                         10     					`ITYPE_ANDI: begin
+    90              1                    ***0***     					default: begin
+Branch totals: 8 hits of 9 branches = 88.88%
+
+------------------------------------IF Branch------------------------------------
+    77                                        15     Count coming in to IF
+    77              1                         10     						if (imm_10) begin
+    80              1                          5     						else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    96                                       147     Count coming in to CASE
+    97              1                         20     					`RTYPE_ADDSUB: begin // add or sub
+    105             1                         15     					`RTYPE_SLL: begin 
+    108             1                         23     					`RTYPE_SLT: begin 
+    111             1                         28     					`RTYPE_SLTU: begin
+    114             1                         17     					`RTYPE_XOR: begin
+    117             1                         16     					`RTYPE_SR: begin // srl or sra
+    125             1                         13     					`RTYPE_OR: begin
+    128             1                         15     					`RTYPE_AND: begin
+    131             1                    ***0***     					default: begin
+Branch totals: 8 hits of 9 branches = 88.88%
+
+------------------------------------IF Branch------------------------------------
+    98                                        20     Count coming in to IF
+    98              1                          8     						if (funct7_5) begin
+    101             1                         12     						else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    118                                       16     Count coming in to IF
+    118             1                         10     						if (funct7_5) begin
+    121             1                          6     						else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    137                                       98     Count coming in to CASE
+    138             1                         14     					`CSR_CSRRW: begin
+    141             1                          6     					`CSR_CSRRS: begin
+    144             1                         21     					`CSR_CSRRC: begin
+    147             1                         19     					`CSR_CSRRWI: begin
+    150             1                         15     					`CSR_CSRRSI: begin
+    153             1                          8     					`CSR_CSRRCI: begin
+    156             1                         15     					default: begin
+Branch totals: 7 hits of 7 branches = 100.00%
+
+
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                     32        32         0    100.00
+
+================================Toggle Details================================
+
+Toggle Coverage for File ../modules/ALU_Controller.v --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+
+Total Node Count     =         16 
+Toggled Node Count   =         16 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (32 of 32 bins)
+
+
+Total Coverage By File (code coverage only, filtered view): 97.02%
+

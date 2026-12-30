@@ -1,0 +1,137 @@
+COVERGROUP COVERAGE:
+-----------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal    Status               
+                                                                                              
+-----------------------------------------------------------------------------------------------
+ TYPE /ALU_Controller_tb_sv_unit/alu_ctrl_cov/cg_alu_ctrl 
+                                                      100.00%        100    Covered              
+    covered/total bins:                                    88         88                      
+    missing/total bins:                                     0         88                      
+    % Hit:                                            100.00%        100                      
+    Coverpoint cg_alu_ctrl::cp_opcode                 100.00%        100    Covered              
+        covered/total bins:                                 9          9                      
+        missing/total bins:                                 0          9                      
+        % Hit:                                        100.00%        100                      
+        bin auipc                                          70          1    Covered              
+        bin jal                                            64          1    Covered              
+        bin jalr                                          102          1    Covered              
+        bin branch                                        146          1    Covered              
+        bin load                                           83          1    Covered              
+        bin store                                          98          1    Covered              
+        bin itype                                         140          1    Covered              
+        bin rtype                                         149          1    Covered              
+        bin csr_env                                        99          1    Covered              
+        default bin invalid                                50               Occurred             
+    Coverpoint cg_alu_ctrl::cp_funct3                 100.00%        100    Covered              
+        covered/total bins:                                 8          8                      
+        missing/total bins:                                 0          8                      
+        % Hit:                                        100.00%        100                      
+        bin auto[0]                                       127          1    Covered              
+        bin auto[1]                                       122          1    Covered              
+        bin auto[2]                                       114          1    Covered              
+        bin auto[3]                                       121          1    Covered              
+        bin auto[4]                                       125          1    Covered              
+        bin auto[5]                                       146          1    Covered              
+        bin auto[6]                                       138          1    Covered              
+        bin auto[7]                                       108          1    Covered              
+    Coverpoint cg_alu_ctrl::cp_f7_5                   100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin auto[0]                                       496          1    Covered              
+        bin auto[1]                                       505          1    Covered              
+    Coverpoint cg_alu_ctrl::cp_imm10                  100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin auto[0]                                       506          1    Covered              
+        bin auto[1]                                       495          1    Covered              
+    Coverpoint cg_alu_ctrl::cp_alu_op                 100.00%        100    Covered              
+        covered/total bins:                                13         13                      
+        missing/total bins:                                 0         13                      
+        % Hit:                                        100.00%        100                      
+        bin op_add                                        448          1    Covered              
+        bin op_sub                                         51          1    Covered              
+        bin op_sll                                         32          1    Covered              
+        bin op_slt                                         91          1    Covered              
+        bin op_sltu                                        92          1    Covered              
+        bin op_xor                                         39          1    Covered              
+        bin op_srl                                         11          1    Covered              
+        bin op_sra                                         20          1    Covered              
+        bin op_or                                          54          1    Covered              
+        bin op_and                                         25          1    Covered              
+        bin op_bpa                                         34          1    Covered              
+        bin op_abj                                         29          1    Covered              
+        bin op_nop                                         75          1    Covered              
+    Cross cg_alu_ctrl::cross_op_f3                    100.00%        100    Covered              
+        covered/total bins:                                54         54                      
+        missing/total bins:                                 0         54                      
+        % Hit:                                        100.00%        100                      
+        bin <jalr,auto[0]>                                 10          1    Covered              
+        bin <jalr,auto[1]>                                 11          1    Covered              
+        bin <branch,auto[0]>                               17          1    Covered              
+        bin <branch,auto[1]>                               26          1    Covered              
+        bin <load,auto[0]>                                  9          1    Covered              
+        bin <load,auto[1]>                                  5          1    Covered              
+        bin <itype,auto[0]>                                19          1    Covered              
+        bin <itype,auto[1]>                                17          1    Covered              
+        bin <store,auto[0]>                                13          1    Covered              
+        bin <store,auto[1]>                                12          1    Covered              
+        bin <rtype,auto[0]>                                20          1    Covered              
+        bin <rtype,auto[1]>                                15          1    Covered              
+        bin <csr_env,auto[0]>                              15          1    Covered              
+        bin <csr_env,auto[1]>                              14          1    Covered              
+        bin <jalr,auto[2]>                                 15          1    Covered              
+        bin <branch,auto[2]>                               10          1    Covered              
+        bin <load,auto[2]>                                 12          1    Covered              
+        bin <itype,auto[2]>                                17          1    Covered              
+        bin <store,auto[2]>                                 6          1    Covered              
+        bin <rtype,auto[2]>                                24          1    Covered              
+        bin <csr_env,auto[2]>                               6          1    Covered              
+        bin <jalr,auto[3]>                                 16          1    Covered              
+        bin <load,auto[3]>                                  9          1    Covered              
+        bin <itype,auto[3]>                                21          1    Covered              
+        bin <store,auto[3]>                                 9          1    Covered              
+        bin <rtype,auto[3]>                                28          1    Covered              
+        bin <csr_env,auto[3]>                              21          1    Covered              
+        bin <jalr,auto[4]>                                  9          1    Covered              
+        bin <branch,auto[4]>                               16          1    Covered              
+        bin <load,auto[4]>                                 17          1    Covered              
+        bin <itype,auto[4]>                                21          1    Covered              
+        bin <store,auto[4]>                                22          1    Covered              
+        bin <rtype,auto[4]>                                18          1    Covered              
+        bin <jalr,auto[5]>                                 11          1    Covered              
+        bin <branch,auto[5]>                               34          1    Covered              
+        bin <load,auto[5]>                                  8          1    Covered              
+        bin <itype,auto[5]>                                15          1    Covered              
+        bin <store,auto[5]>                                19          1    Covered              
+        bin <rtype,auto[5]>                                16          1    Covered              
+        bin <csr_env,auto[5]>                              20          1    Covered              
+        bin <jalr,auto[6]>                                 15          1    Covered              
+        bin <jalr,auto[7]>                                 15          1    Covered              
+        bin <branch,auto[6]>                               25          1    Covered              
+        bin <branch,auto[7]>                               18          1    Covered              
+        bin <load,auto[6]>                                 15          1    Covered              
+        bin <load,auto[7]>                                  8          1    Covered              
+        bin <itype,auto[6]>                                20          1    Covered              
+        bin <itype,auto[7]>                                10          1    Covered              
+        bin <store,auto[6]>                                10          1    Covered              
+        bin <store,auto[7]>                                 7          1    Covered              
+        bin <rtype,auto[6]>                                13          1    Covered              
+        bin <rtype,auto[7]>                                15          1    Covered              
+        bin <csr_env,auto[6]>                              15          1    Covered              
+        bin <csr_env,auto[7]>                               8          1    Covered              
+        ignore_bin no_funct3_type                         134               Occurred             
+        ignore_bin branch_unused                            0               ZERO                 
+        ignore_bin csr_unused                               0               ZERO                 
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/ALU_Controller_tb_sv_unit/alu_ctrl_vplan_seq/body/#ublk#90471524#337/immed__340
+                     ../testbenches/uvm/ALU_Controller_tb.sv(340)
+                                                        0          1

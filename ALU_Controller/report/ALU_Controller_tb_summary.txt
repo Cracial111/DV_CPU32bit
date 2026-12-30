@@ -1,0 +1,23 @@
+Coverage Report Totals BY FILES: Number of Files 1
+
+    Enabled Coverage            Active      Hits    Misses    Weight % Covered
+    ----------------            ------      ----    ------    ------ ---------
+    Stmts                           42        40         2         1     95.23
+    Branches                        48        46         2         1     95.83
+    Toggle Bins                     32        32         0         1    100.00
+
+Total coverage (Code Coverage Only, filtered view): 97.02%
+
+Coverage Report Totals BY INSTANCES: Number of Instances 6
+
+    Enabled Coverage            Active      Hits    Misses    Weight % Covered
+    ----------------            ------      ----    ------    ------ ---------
+    Stmts                           42        40         2         1     95.23
+    Branches                        48        46         2         1     95.83
+    Toggle Bins                     32        32         0         1    100.00
+    Cover Group Types                1        na        na         1    100.00
+    Coverpoints/Crosses              6        na        na         1        na
+        Covergroup Bins             88        88         0         1    100.00
+    Assertions                       1         1         0         1    100.00
+Total coverage (filtered view): 98.21%
+

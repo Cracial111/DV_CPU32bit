@@ -1,0 +1,65 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: ../modules/ALU_Controller.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           42        40         2     95.23
+
+================================Statement Details================================
+
+Statement Coverage for file ../modules/ALU_Controller.v --
+
+    91              1     					   alu_op = `ALU_OP_NOP;
+    132             1     					   alu_op = `ALU_OP_NOP;
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        48        46         2     95.83
+
+================================Branch Details================================
+
+Branch Coverage for file ../modules/ALU_Controller.v --
+
+------------------------------------CASE Branch------------------------------------
+    90              1                    ***0***     					default: begin
+Branch totals: 8 hits of 9 branches = 88.88%
+
+------------------------------------CASE Branch------------------------------------
+    131             1                    ***0***     					default: begin
+Branch totals: 8 hits of 9 branches = 88.88%
+
+
+
+COVERGROUP COVERAGE:
+-----------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal    Status               
+                                                                                              
+-----------------------------------------------------------------------------------------------
+ TYPE /ALU_Controller_tb_sv_unit/alu_ctrl_cov/cg_alu_ctrl 
+                                                      100.00%        100    Covered              
+    covered/total bins:                                    88         88                      
+    missing/total bins:                                     0         88                      
+    % Hit:                                            100.00%        100                      
+    Cross cg_alu_ctrl::cross_op_f3                    100.00%        100    Covered              
+        covered/total bins:                                54         54                      
+        missing/total bins:                                 0         54                      
+        % Hit:                                        100.00%        100                      
+        ignore_bin branch_unused                            0               ZERO                 
+        ignore_bin csr_unused                               0               ZERO                 
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/ALU_Controller_tb_sv_unit/alu_ctrl_vplan_seq/body/#ublk#90471524#337/immed__340
+                     ../testbenches/uvm/ALU_Controller_tb.sv(340)
+                                                        0          1
+
+Total Coverage By File (code coverage only, filtered view): 95.53%
+
