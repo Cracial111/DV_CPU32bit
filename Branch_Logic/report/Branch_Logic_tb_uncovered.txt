@@ -1,0 +1,12 @@
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/Branch_Logic_tb_sv_unit/branch_vplan_seq/body/#anonblk#211534068#14#4#/#ublk#211534068#14/immed__17
+                     ../testbenches/uvm/Branch_Logic/branch_vplan_seq.sv(17)
+                                                        0          1
+/Branch_Logic_tb_sv_unit/branch_vplan_seq/body/#ublk#211534068#23/immed__26
+                     ../testbenches/uvm/Branch_Logic/branch_vplan_seq.sv(26)
+                                                        0          1

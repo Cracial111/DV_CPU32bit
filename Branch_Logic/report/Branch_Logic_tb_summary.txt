@@ -1,0 +1,25 @@
+Coverage Report Totals BY FILES: Number of Files 1
+
+    Enabled Coverage            Active      Hits    Misses    Weight % Covered
+    ----------------            ------      ----    ------    ------ ---------
+    Stmts                           14        14         0         1    100.00
+    Branches                        11        11         0         1    100.00
+    FEC Expression Terms             1         1         0         1    100.00
+    Toggle Bins                    208       208         0         1    100.00
+
+Total coverage (Code Coverage Only, filtered view): 100.00%
+
+Coverage Report Totals BY INSTANCES: Number of Instances 6
+
+    Enabled Coverage            Active      Hits    Misses    Weight % Covered
+    ----------------            ------      ----    ------    ------ ---------
+    Stmts                           14        14         0         1    100.00
+    Branches                        11        11         0         1    100.00
+    FEC Expression Terms             1         1         0         1    100.00
+    Toggle Bins                    208       208         0         1    100.00
+    Cover Group Types                1        na        na         1    100.00
+    Coverpoints/Crosses              7        na        na         1        na
+        Covergroup Bins             73        73         0         1    100.00
+    Assertions                       2         2         0         1    100.00
+Total coverage (filtered view): 100.00%
+

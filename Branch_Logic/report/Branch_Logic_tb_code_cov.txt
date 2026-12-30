@@ -1,0 +1,126 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: ../modules/Branch_Logic.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           14        14         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file ../modules/Branch_Logic.v --
+
+    1                                                `include "modules/headers/branch.vh"
+    2                                                
+    3                                                module Branch_Logic (
+    4                                                    input branch,
+    5                                                    input branch_estimation,
+    6                                                    input alu_zero,
+    7                                                    input [2:0] funct3,
+    8                                                    input [31:0] pc,
+    9                                                    input [31:0] imm,
+    10                                               
+    11                                                   output reg branch_taken,
+    12                                                   output reg [31:0] branch_target_actual,
+    13                                                   output reg branch_prediction_miss
+    14                                               );
+    15                                               
+    16              1                        264         always @(*) begin
+    17                                                       if (branch) begin
+    18                                                           case (funct3)
+    19              1                         13                     `BRANCH_BEQ:  branch_taken = alu_zero;
+    20              1                         20                     `BRANCH_BNE:  branch_taken = ~alu_zero;
+    21              1                         11                     `BRANCH_BLT:  branch_taken = ~alu_zero;
+    22              1                         16                     `BRANCH_BGE:  branch_taken = alu_zero;
+    23              1                         15                     `BRANCH_BLTU: branch_taken = ~alu_zero;
+    24              1                         20                     `BRANCH_BGEU: branch_taken = alu_zero;
+    25              1                         32                     default:      branch_taken = 1'b0;
+    26                                                           endcase
+    27                                                           
+    28              1                        127                 branch_prediction_miss = (branch_estimation != branch_taken);
+    29                                                           
+    30                                                           if (branch_taken) begin
+    31              1                         54                     branch_target_actual = pc + imm;
+    32                                                           end else begin
+    33              1                         73                     branch_target_actual = pc + 4;
+    34                                                           end
+    35                                                       end
+    36                                                       else begin
+    37              1                        137                 branch_taken = 1'b0;
+    38              1                        137                 branch_target_actual = 32'b0;
+    39              1                        137                 branch_prediction_miss = 1'b0;
+    40                                                       end
+    41                                                   end
+    42                                               
+    43                                               endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        11        11         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file ../modules/Branch_Logic.v --
+
+------------------------------------IF Branch------------------------------------
+    17                                       264     Count coming in to IF
+    17              1                        127             if (branch) begin
+    36              1                        137             else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    18                                       127     Count coming in to CASE
+    19              1                         13                     `BRANCH_BEQ:  branch_taken = alu_zero;
+    20              1                         20                     `BRANCH_BNE:  branch_taken = ~alu_zero;
+    21              1                         11                     `BRANCH_BLT:  branch_taken = ~alu_zero;
+    22              1                         16                     `BRANCH_BGE:  branch_taken = alu_zero;
+    23              1                         15                     `BRANCH_BLTU: branch_taken = ~alu_zero;
+    24              1                         20                     `BRANCH_BGEU: branch_taken = alu_zero;
+    25              1                         32                     default:      branch_taken = 1'b0;
+Branch totals: 7 hits of 7 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    30                                       127     Count coming in to IF
+    30              1                         54                 if (branch_taken) begin
+    32              1                         73                 end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             1         1         0    100.00
+
+================================Expression Details================================
+
+Expression Coverage for file ../modules/Branch_Logic.v --
+
+----------------Focused Expression View-----------------
+Line       28 Item    1  (branch_estimation != branch_taken)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                    208       208         0    100.00
+
+================================Toggle Details================================
+
+Toggle Coverage for File ../modules/Branch_Logic.v --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+
+Total Node Count     =        104 
+Toggled Node Count   =        104 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (208 of 208 bins)
+
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+

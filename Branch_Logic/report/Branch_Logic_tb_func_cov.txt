@@ -1,0 +1,125 @@
+COVERGROUP COVERAGE:
+-----------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal    Status               
+                                                                                              
+-----------------------------------------------------------------------------------------------
+ TYPE /Branch_Logic_tb_sv_unit/branch_cov/cg_branch 
+                                                      100.00%        100    Covered              
+    covered/total bins:                                    73         73                      
+    missing/total bins:                                     0         73                      
+    % Hit:                                            100.00%        100                      
+    Coverpoint cg_branch::cp_branch                   100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin b_0                                           138          1    Covered              
+        bin b_1                                           127          1    Covered              
+    Coverpoint cg_branch::cp_est                      100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin est_0                                         113          1    Covered              
+        bin est_1                                         152          1    Covered              
+    Coverpoint cg_branch::cp_zero                     100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin z_0                                           128          1    Covered              
+        bin z_1                                           137          1    Covered              
+    Coverpoint cg_branch::cp_funct3                   100.00%        100    Covered              
+        covered/total bins:                                 7          7                      
+        missing/total bins:                                 0          7                      
+        % Hit:                                        100.00%        100                      
+        bin f_beq                                          30          1    Covered              
+        bin f_bne                                          42          1    Covered              
+        bin f_blt                                          27          1    Covered              
+        bin f_bge                                          29          1    Covered              
+        bin f_bltu                                         34          1    Covered              
+        bin f_bgeu                                         39          1    Covered              
+        bin f_invalid                                      64          1    Covered              
+    Coverpoint cg_branch::cp_taken                    100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin not_taken                                     211          1    Covered              
+        bin taken                                          54          1    Covered              
+    Coverpoint cg_branch::cp_miss                     100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin hit                                           200          1    Covered              
+        bin miss                                           65          1    Covered              
+    Cross cg_branch::cross_all                        100.00%        100    Covered              
+        covered/total bins:                                56         56                      
+        missing/total bins:                                 0         56                      
+        % Hit:                                        100.00%        100                      
+        bin <b_0,est_0,z_0,f_beq>                           5          1    Covered              
+        bin <b_1,est_0,z_0,f_beq>                           2          1    Covered              
+        bin <b_0,est_1,z_0,f_beq>                           4          1    Covered              
+        bin <b_1,est_1,z_0,f_beq>                           2          1    Covered              
+        bin <b_0,est_0,z_1,f_beq>                           1          1    Covered              
+        bin <b_1,est_0,z_1,f_beq>                           5          1    Covered              
+        bin <b_0,est_1,z_1,f_beq>                           7          1    Covered              
+        bin <b_1,est_1,z_1,f_beq>                           4          1    Covered              
+        bin <b_0,est_0,z_0,f_bne>                           7          1    Covered              
+        bin <b_1,est_0,z_0,f_bne>                           3          1    Covered              
+        bin <b_0,est_1,z_0,f_bne>                           6          1    Covered              
+        bin <b_1,est_1,z_0,f_bne>                           7          1    Covered              
+        bin <b_0,est_0,z_1,f_bne>                           4          1    Covered              
+        bin <b_1,est_0,z_1,f_bne>                           4          1    Covered              
+        bin <b_0,est_1,z_1,f_bne>                           5          1    Covered              
+        bin <b_1,est_1,z_1,f_bne>                           6          1    Covered              
+        bin <b_0,est_0,z_0,f_blt>                           3          1    Covered              
+        bin <b_1,est_0,z_0,f_blt>                           2          1    Covered              
+        bin <b_0,est_1,z_0,f_blt>                           5          1    Covered              
+        bin <b_1,est_1,z_0,f_blt>                           3          1    Covered              
+        bin <b_0,est_0,z_1,f_blt>                           4          1    Covered              
+        bin <b_1,est_0,z_1,f_blt>                           2          1    Covered              
+        bin <b_0,est_1,z_1,f_blt>                           4          1    Covered              
+        bin <b_1,est_1,z_1,f_blt>                           4          1    Covered              
+        bin <b_0,est_0,z_0,f_bge>                           2          1    Covered              
+        bin <b_1,est_0,z_0,f_bge>                           2          1    Covered              
+        bin <b_0,est_1,z_0,f_bge>                           3          1    Covered              
+        bin <b_1,est_1,z_0,f_bge>                           4          1    Covered              
+        bin <b_0,est_0,z_1,f_bge>                           3          1    Covered              
+        bin <b_1,est_0,z_1,f_bge>                           5          1    Covered              
+        bin <b_0,est_1,z_1,f_bge>                           5          1    Covered              
+        bin <b_1,est_1,z_1,f_bge>                           5          1    Covered              
+        bin <b_0,est_0,z_0,f_bltu>                          4          1    Covered              
+        bin <b_1,est_0,z_0,f_bltu>                          5          1    Covered              
+        bin <b_0,est_1,z_0,f_bltu>                          9          1    Covered              
+        bin <b_1,est_1,z_0,f_bltu>                          4          1    Covered              
+        bin <b_0,est_0,z_1,f_bltu>                          1          1    Covered              
+        bin <b_1,est_0,z_1,f_bltu>                          4          1    Covered              
+        bin <b_0,est_1,z_1,f_bltu>                          5          1    Covered              
+        bin <b_1,est_1,z_1,f_bltu>                          2          1    Covered              
+        bin <b_0,est_0,z_0,f_bgeu>                          4          1    Covered              
+        bin <b_1,est_0,z_0,f_bgeu>                          5          1    Covered              
+        bin <b_0,est_1,z_0,f_bgeu>                          5          1    Covered              
+        bin <b_1,est_1,z_0,f_bgeu>                          4          1    Covered              
+        bin <b_0,est_0,z_1,f_bgeu>                          5          1    Covered              
+        bin <b_1,est_0,z_1,f_bgeu>                          4          1    Covered              
+        bin <b_0,est_1,z_1,f_bgeu>                          5          1    Covered              
+        bin <b_1,est_1,z_1,f_bgeu>                          7          1    Covered              
+        bin <b_0,est_0,z_0,f_invalid>                       6          1    Covered              
+        bin <b_1,est_0,z_0,f_invalid>                       5          1    Covered              
+        bin <b_0,est_1,z_0,f_invalid>                       7          1    Covered              
+        bin <b_1,est_1,z_0,f_invalid>                      10          1    Covered              
+        bin <b_0,est_0,z_1,f_invalid>                       8          1    Covered              
+        bin <b_1,est_0,z_1,f_invalid>                       8          1    Covered              
+        bin <b_0,est_1,z_1,f_invalid>                      11          1    Covered              
+        bin <b_1,est_1,z_1,f_invalid>                       9          1    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/Branch_Logic_tb_sv_unit/branch_vplan_seq/body/#anonblk#211534068#14#4#/#ublk#211534068#14/immed__17
+                     ../testbenches/uvm/Branch_Logic/branch_vplan_seq.sv(17)
+                                                        0          1
+/Branch_Logic_tb_sv_unit/branch_vplan_seq/body/#ublk#211534068#23/immed__26
+                     ../testbenches/uvm/Branch_Logic/branch_vplan_seq.sv(26)
+                                                        0          1
