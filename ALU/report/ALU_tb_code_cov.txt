@@ -1,0 +1,182 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: ../modules/ALU.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           16        16         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file ../modules/ALU.v --
+
+    1                                                `include "modules/headers/alu_op.vh"
+    2                                                
+    3                                                module ALU (
+    4                                                    input [31:0] src_A,             // source operand A
+    5                                                    input [31:0] src_B,             // source operand B
+    6                                                    input [3:0] alu_op,        		// ALU operation signal (from ALU Control module)
+    7                                                    
+    8                                                    output reg [31:0] alu_result,   // ALU result
+    9                                                    output reg alu_zero             // zero flag
+    10                                               );
+    11                                               
+    12              1                       1042         always @(*) begin
+    13                                                       case (alu_op)
+    14                                                           `ALU_OP_ADD: begin
+    15              1                         73                     alu_result = src_A + src_B;
+    16                                                           end
+    17                                               
+    18                                                           `ALU_OP_SUB: begin
+    19              1                         90                     alu_result = src_A - src_B;
+    20                                                           end
+    21                                                           
+    22                                                           `ALU_OP_AND: begin
+    23              1                         90                     alu_result = src_A & src_B;
+    24                                                           end
+    25                                                           
+    26                                                           `ALU_OP_OR: begin
+    27              1                         61                     alu_result = src_A | src_B;
+    28                                                           end
+    29                                                           
+    30                                                           `ALU_OP_XOR: begin
+    31              1                         81                     alu_result = src_A ^ src_B;
+    32                                                           end
+    33                                                           
+    34                                                           `ALU_OP_SLT: begin
+    35              1                         98                     alu_result = ($signed(src_A) < $signed(src_B)) ? 32'd1 : 32'd0;
+    36                                                           end
+    37                                               
+    38                                                           `ALU_OP_SLTU: begin
+    39              1                        101                     alu_result = (src_A < src_B) ? 32'd1 : 32'd0;
+    40                                                           end
+    41                                               			
+    42                                               			`ALU_OP_SLL: begin
+    43              1                         84     				alu_result = src_A << src_B;
+    44                                               			end
+    45                                               			
+    46                                               			`ALU_OP_SRL: begin
+    47              1                         68     				alu_result = src_A >> src_B;
+    48                                               			end
+    49                                               			
+    50                                               			`ALU_OP_SRA: begin
+    51              1                         77     				alu_result = $signed(src_A) >>> src_B;
+    52                                               			end
+    53                                               			
+    54                                               			`ALU_OP_ABJ: begin
+    55              1                         79     				alu_result = src_B & (~src_A);
+    56                                               			end
+    57                                               
+    58                                                           `ALU_OP_BPA: begin
+    59              1                         63                     alu_result = src_A;
+    60                                                           end
+    61                                               
+    62                                               			`ALU_OP_NOP: begin
+    63              1                         52     				alu_result = 32'd0;
+    64                                               			end
+    65                                               
+    66                                                           default: begin
+    67              1                         25                     alu_result = 32'd0; // Default case: zero result
+    68                                                           end
+    69                                                       endcase
+    70                                               
+    71              1                       1042             alu_zero = (alu_result == 32'd0); // Zero flag: set if result is zero
+    72                                                   end
+    73                                               
+    74                                               endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        18        18         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file ../modules/ALU.v --
+
+------------------------------------CASE Branch------------------------------------
+    13                                      1042     Count coming in to CASE
+    14              1                         73                 `ALU_OP_ADD: begin
+    18              1                         90                 `ALU_OP_SUB: begin
+    22              1                         90                 `ALU_OP_AND: begin
+    26              1                         61                 `ALU_OP_OR: begin
+    30              1                         81                 `ALU_OP_XOR: begin
+    34              1                         98                 `ALU_OP_SLT: begin
+    38              1                        101                 `ALU_OP_SLTU: begin
+    42              1                         84     			`ALU_OP_SLL: begin
+    46              1                         68     			`ALU_OP_SRL: begin
+    50              1                         77     			`ALU_OP_SRA: begin
+    54              1                         79     			`ALU_OP_ABJ: begin
+    58              1                         63                 `ALU_OP_BPA: begin
+    62              1                         52     			`ALU_OP_NOP: begin
+    66              1                         25                 default: begin
+Branch totals: 14 hits of 14 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    35                                        98     Count coming in to IF
+    35              1                         40                     alu_result = ($signed(src_A) < $signed(src_B)) ? 32'd1 : 32'd0;
+    35              2                         58                     alu_result = ($signed(src_A) < $signed(src_B)) ? 32'd1 : 32'd0;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    39                                       101     Count coming in to IF
+    39              1                         39                     alu_result = (src_A < src_B) ? 32'd1 : 32'd0;
+    39              2                         62                     alu_result = (src_A < src_B) ? 32'd1 : 32'd0;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              2         2         0    100.00
+
+================================Condition Details================================
+
+Condition Coverage for file ../modules/ALU.v --
+
+----------------Focused Condition View-------------------
+Line       35 Item    1  (src_A < src_B)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       39 Item    1  (src_A < src_B)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             1         1         0    100.00
+
+================================Expression Details================================
+
+Expression Coverage for file ../modules/ALU.v --
+
+----------------Focused Expression View-----------------
+Line       71 Item    1  (alu_result == 0)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                    202       202         0    100.00
+
+================================Toggle Details================================
+
+Toggle Coverage for File ../modules/ALU.v --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+
+Total Node Count     =        101 
+Toggled Node Count   =        101 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (202 of 202 bins)
+
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+

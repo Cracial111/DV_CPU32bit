@@ -1,0 +1,25 @@
+COVERGROUP COVERAGE:
+-----------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal    Status               
+                                                                                              
+-----------------------------------------------------------------------------------------------
+ TYPE /ALU_tb_sv_unit/alu_cov/cg_alu                  100.00%        100    Covered              
+    covered/total bins:                                    96         96                      
+    missing/total bins:                                     0         96                      
+    % Hit:                                            100.00%        100                      
+    Cross cg_alu::cross_op_x_zero                     100.00%        100    Covered              
+        covered/total bins:                                25         25                      
+        missing/total bins:                                 0         25                      
+        % Hit:                                        100.00%        100                      
+        ignore_bin ig_nop_zero0                             0               ZERO                 
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/ALU_tb_sv_unit/alu_vplan_seq/body/#ublk#185606404#404/immed__407
+                     ../testbenches/uvm/ALU_tb.sv(407)
+                                                        0          1

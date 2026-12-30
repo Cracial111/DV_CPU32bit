@@ -1,0 +1,142 @@
+COVERGROUP COVERAGE:
+-----------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal    Status               
+                                                                                              
+-----------------------------------------------------------------------------------------------
+ TYPE /ALU_tb_sv_unit/alu_cov/cg_alu                  100.00%        100    Covered              
+    covered/total bins:                                    96         96                      
+    missing/total bins:                                     0         96                      
+    % Hit:                                            100.00%        100                      
+    Coverpoint cg_alu::cp_alu_op                      100.00%        100    Covered              
+        covered/total bins:                                13         13                      
+        missing/total bins:                                 0         13                      
+        % Hit:                                        100.00%        100                      
+        bin op_add                                         73          1    Covered              
+        bin op_sub                                         90          1    Covered              
+        bin op_and                                         90          1    Covered              
+        bin op_or                                          61          1    Covered              
+        bin op_xor                                         81          1    Covered              
+        bin op_slt                                         98          1    Covered              
+        bin op_sltu                                       102          1    Covered              
+        bin op_sll                                         84          1    Covered              
+        bin op_srl                                         68          1    Covered              
+        bin op_sra                                         77          1    Covered              
+        bin op_abj                                         79          1    Covered              
+        bin op_bpa                                         63          1    Covered              
+        bin op_nop                                         52          1    Covered              
+        default bin op_def                                 25               Occurred             
+    Coverpoint cg_alu::cp_zero                        100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin zero_0                                        762          1    Covered              
+        bin zero_1                                        281          1    Covered              
+    Coverpoint cg_alu::cp_sign_a                      100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin pos_a                                         524          1    Covered              
+        bin neg_a                                         519          1    Covered              
+    Coverpoint cg_alu::cp_sign_b                      100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin pos_b                                         601          1    Covered              
+        bin neg_b                                         442          1    Covered              
+    Cross cg_alu::cross_op_x_zero                     100.00%        100    Covered              
+        covered/total bins:                                25         25                      
+        missing/total bins:                                 0         25                      
+        % Hit:                                        100.00%        100                      
+        bin <op_add,zero_0>                                72          1    Covered              
+        bin <op_xor,zero_0>                                55          1    Covered              
+        bin <op_and,zero_0>                                89          1    Covered              
+        bin <op_sltu,zero_0>                               40          1    Covered              
+        bin <op_sub,zero_0>                                70          1    Covered              
+        bin <op_slt,zero_0>                                40          1    Covered              
+        bin <op_or,zero_0>                                 60          1    Covered              
+        bin <op_sll,zero_0>                                70          1    Covered              
+        bin <op_add,zero_1>                                 1          1    Covered              
+        bin <op_xor,zero_1>                                26          1    Covered              
+        bin <op_and,zero_1>                                 1          1    Covered              
+        bin <op_sltu,zero_1>                               62          1    Covered              
+        bin <op_sub,zero_1>                                20          1    Covered              
+        bin <op_slt,zero_1>                                58          1    Covered              
+        bin <op_or,zero_1>                                  1          1    Covered              
+        bin <op_sll,zero_1>                                14          1    Covered              
+        bin <op_srl,zero_0>                                60          1    Covered              
+        bin <op_abj,zero_0>                                78          1    Covered              
+        bin <op_sra,zero_0>                                66          1    Covered              
+        bin <op_bpa,zero_0>                                62          1    Covered              
+        bin <op_srl,zero_1>                                 8          1    Covered              
+        bin <op_abj,zero_1>                                 1          1    Covered              
+        bin <op_sra,zero_1>                                11          1    Covered              
+        bin <op_bpa,zero_1>                                 1          1    Covered              
+        bin <op_nop,zero_1>                                52          1    Covered              
+        ignore_bin ig_nop_zero0                             0               ZERO                 
+    Cross cg_alu::cross_op_x_sign                     100.00%        100    Covered              
+        covered/total bins:                                52         52                      
+        missing/total bins:                                 0         52                      
+        % Hit:                                        100.00%        100                      
+        bin <op_add,pos_a,pos_b>                           20          1    Covered              
+        bin <op_sub,pos_a,pos_b>                           20          1    Covered              
+        bin <op_and,pos_a,pos_b>                           26          1    Covered              
+        bin <op_or,pos_a,pos_b>                            17          1    Covered              
+        bin <op_xor,pos_a,pos_b>                           30          1    Covered              
+        bin <op_slt,pos_a,pos_b>                           25          1    Covered              
+        bin <op_sltu,pos_a,pos_b>                          32          1    Covered              
+        bin <op_sll,pos_a,pos_b>                           48          1    Covered              
+        bin <op_srl,pos_a,pos_b>                           28          1    Covered              
+        bin <op_sra,pos_a,pos_b>                           37          1    Covered              
+        bin <op_abj,pos_a,pos_b>                           11          1    Covered              
+        bin <op_bpa,pos_a,pos_b>                           17          1    Covered              
+        bin <op_nop,pos_a,pos_b>                           12          1    Covered              
+        bin <op_add,neg_a,pos_b>                           16          1    Covered              
+        bin <op_sub,neg_a,pos_b>                           18          1    Covered              
+        bin <op_and,neg_a,pos_b>                           20          1    Covered              
+        bin <op_or,neg_a,pos_b>                            15          1    Covered              
+        bin <op_xor,neg_a,pos_b>                           14          1    Covered              
+        bin <op_slt,neg_a,pos_b>                           24          1    Covered              
+        bin <op_sltu,neg_a,pos_b>                          11          1    Covered              
+        bin <op_sll,neg_a,pos_b>                           32          1    Covered              
+        bin <op_srl,neg_a,pos_b>                           35          1    Covered              
+        bin <op_sra,neg_a,pos_b>                           34          1    Covered              
+        bin <op_abj,neg_a,pos_b>                           22          1    Covered              
+        bin <op_bpa,neg_a,pos_b>                           17          1    Covered              
+        bin <op_nop,neg_a,pos_b>                            9          1    Covered              
+        bin <op_add,pos_a,neg_b>                           13          1    Covered              
+        bin <op_sub,pos_a,neg_b>                           18          1    Covered              
+        bin <op_and,pos_a,neg_b>                           27          1    Covered              
+        bin <op_or,pos_a,neg_b>                            14          1    Covered              
+        bin <op_xor,pos_a,neg_b>                           17          1    Covered              
+        bin <op_slt,pos_a,neg_b>                           21          1    Covered              
+        bin <op_sltu,pos_a,neg_b>                          24          1    Covered              
+        bin <op_sll,pos_a,neg_b>                            2          1    Covered              
+        bin <op_srl,pos_a,neg_b>                            2          1    Covered              
+        bin <op_sra,pos_a,neg_b>                            2          1    Covered              
+        bin <op_abj,pos_a,neg_b>                           20          1    Covered              
+        bin <op_bpa,pos_a,neg_b>                           18          1    Covered              
+        bin <op_nop,pos_a,neg_b>                           12          1    Covered              
+        bin <op_add,neg_a,neg_b>                           24          1    Covered              
+        bin <op_sub,neg_a,neg_b>                           34          1    Covered              
+        bin <op_and,neg_a,neg_b>                           17          1    Covered              
+        bin <op_or,neg_a,neg_b>                            15          1    Covered              
+        bin <op_xor,neg_a,neg_b>                           20          1    Covered              
+        bin <op_slt,neg_a,neg_b>                           28          1    Covered              
+        bin <op_sltu,neg_a,neg_b>                          35          1    Covered              
+        bin <op_sll,neg_a,neg_b>                            2          1    Covered              
+        bin <op_srl,neg_a,neg_b>                            3          1    Covered              
+        bin <op_sra,neg_a,neg_b>                            4          1    Covered              
+        bin <op_abj,neg_a,neg_b>                           26          1    Covered              
+        bin <op_bpa,neg_a,neg_b>                           11          1    Covered              
+        bin <op_nop,neg_a,neg_b>                           19          1    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/ALU_tb_sv_unit/alu_vplan_seq/body/#ublk#185606404#404/immed__407
+                     ../testbenches/uvm/ALU_tb.sv(407)
+                                                        0          1
