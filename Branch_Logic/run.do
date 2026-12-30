@@ -14,7 +14,7 @@ vmap work work
 vlog -sv +incdir+.. +cover=bcesft \
     ../modules/ALU.v \
     ../modules/ALU_Controller.v \
-    ../modules/Immediate_Generator.v\
+    ../modules/Immediate_Generator.v \
     ../modules/Branch_Logic.v
 
 # 2. Biên dịch Testbench UVM (hỗ trợ cả file rời và thư mục tách file)
@@ -31,5 +31,23 @@ vsim -c -coverage work.$2 +UVM_TESTNAME=$3 -do "
     quit -sim;
 "
 
-# 4. In báo cáo coverage
+# 4. Tạo thư mục lưu report theo tên testbench và xuất báo cáo coverage
+set rep_dir "report_${2}"
+file mkdir $rep_dir
+
+# 4.1. Vẫn in tóm tắt ra màn hình Transcript
 vcover report -total ${2}.ucdb
+
+# 4.2. Xuất tổng hợp (Code + Functional) ra file riêng
+vcover report -total -output ${rep_dir}/${2}_summary.txt ${2}.ucdb
+
+# 4.3. Xuất chi tiết Code Coverage (Stmts, Branches, Cond, Expr, Toggle)
+vcover report -details -codeAll -output ${rep_dir}/${2}_code_cov.txt ${2}.ucdb
+
+# 4.4. Xuất chi tiết Functional Coverage (Covergroup, Coverpoints, Crosses, Assertions)
+vcover report -details -cvg -assert -output ${rep_dir}/${2}_func_cov.txt ${2}.ucdb
+
+# 4.5. Xuất danh sách RIÊNG các mục/bins/dòng CHƯA được cover (missed/uncovered)
+vcover report -details -zeros -output ${rep_dir}/${2}_uncovered.txt ${2}.ucdb
+
+puts "=== Da xuat xong tat ca bao cao coverage vao thu muc ${rep_dir}/ ==="
