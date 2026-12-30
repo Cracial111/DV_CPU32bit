@@ -1,0 +1,83 @@
+COVERGROUP COVERAGE:
+-----------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal    Status               
+                                                                                              
+-----------------------------------------------------------------------------------------------
+ TYPE /Immediate_Generator_tb_sv_unit/imm_gen_cov/cg_imm_gen 
+                                                      100.00%        100    Covered              
+    covered/total bins:                                    40         40                      
+    missing/total bins:                                     0         40                      
+    % Hit:                                            100.00%        100                      
+    Coverpoint cg_imm_gen::cp_opcode                  100.00%        100    Covered              
+        covered/total bins:                                12         12                      
+        missing/total bins:                                 0         12                      
+        % Hit:                                        100.00%        100                      
+        bin u_lui                                          63          1    Covered              
+        bin u_auipc                                        56          1    Covered              
+        bin j_jal                                          88          1    Covered              
+        bin i_jalr                                         61          1    Covered              
+        bin b_branch                                       81          1    Covered              
+        bin i_load                                         54          1    Covered              
+        bin s_store                                        80          1    Covered              
+        bin i_itype                                        56          1    Covered              
+        bin r_def                                          54          1    Covered              
+        bin i_fence                                        44          1    Covered              
+        bin i_env                                          77          1    Covered              
+        bin illegal_def                                     2          1    Covered              
+    Coverpoint cg_imm_gen::cp_sign_12b                100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin pos_12                                        350          1    Covered              
+        bin neg_12                                        366          1    Covered              
+    Coverpoint cg_imm_gen::cp_sign_20b                100.00%        100    Covered              
+        covered/total bins:                                 2          2                      
+        missing/total bins:                                 0          2                      
+        % Hit:                                        100.00%        100                      
+        bin pos_20                                        367          1    Covered              
+        bin neg_20                                        349          1    Covered              
+    Cross cg_imm_gen::cross_op_x_sign12               100.00%        100    Covered              
+        covered/total bins:                                16         16                      
+        missing/total bins:                                 0         16                      
+        % Hit:                                        100.00%        100                      
+        bin <i_jalr,pos_12>                                26          1    Covered              
+        bin <i_jalr,neg_12>                                35          1    Covered              
+        bin <b_branch,pos_12>                              43          1    Covered              
+        bin <b_branch,neg_12>                              38          1    Covered              
+        bin <s_store,pos_12>                               39          1    Covered              
+        bin <s_store,neg_12>                               41          1    Covered              
+        bin <i_load,pos_12>                                29          1    Covered              
+        bin <i_load,neg_12>                                25          1    Covered              
+        bin <i_itype,pos_12>                               22          1    Covered              
+        bin <i_itype,neg_12>                               34          1    Covered              
+        bin <i_fence,pos_12>                               27          1    Covered              
+        bin <i_fence,neg_12>                               17          1    Covered              
+        bin <i_env,pos_12>                                 41          1    Covered              
+        bin <i_env,neg_12>                                 36          1    Covered              
+        bin <illegal_def,pos_12>                            1          1    Covered              
+        bin <illegal_def,neg_12>                            1          1    Covered              
+        ignore_bin non_12b                                261               Occurred             
+    Cross cg_imm_gen::cross_op_x_sign20               100.00%        100    Covered              
+        covered/total bins:                                 8          8                      
+        missing/total bins:                                 0          8                      
+        % Hit:                                        100.00%        100                      
+        bin <u_lui,pos_20>                                 36          1    Covered              
+        bin <u_lui,neg_20>                                 27          1    Covered              
+        bin <u_auipc,pos_20>                               28          1    Covered              
+        bin <u_auipc,neg_20>                               28          1    Covered              
+        bin <j_jal,pos_20>                                 35          1    Covered              
+        bin <j_jal,neg_20>                                 53          1    Covered              
+        bin <illegal_def,pos_20>                            1          1    Covered              
+        bin <illegal_def,neg_20>                            1          1    Covered              
+        ignore_bin non_20b                                507               Occurred             
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/Immediate_Generator_tb_sv_unit/imm_gen_vplan_seq/body/#ublk#243420548#309/immed__312
+                     ../testbenches/uvm/Immediate_Generator_tb.sv(312)
+                                                        0          1

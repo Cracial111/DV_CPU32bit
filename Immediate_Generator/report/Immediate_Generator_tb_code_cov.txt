@@ -1,0 +1,93 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: ../modules/Immediate_Generator.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                            7         7         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file ../modules/Immediate_Generator.v --
+
+    1                                                `include "modules/headers/opcode.vh"
+    2                                                
+    3                                                module Immediate_Generator (
+    4                                                    input [19:0] raw_imm, 	// raw immediate value from Instruction Decoder
+    5                                                	input [6:0] opcode,		// opcode from Instruction Decoder
+    6                                                    output reg [31:0] imm	// sign-extension of the raw immediate value
+    7                                                );
+    8                                                	
+    9               1                        715     	always @(*) begin
+    10                                               		case (opcode)
+    11                                               			`OPCODE_JALR, `OPCODE_LOAD, `OPCODE_ITYPE, `OPCODE_FENCE, `OPCODE_ENVIRONMENT: begin // I-type
+    12              1                        291     				imm = {{20{raw_imm[11]}}, raw_imm[11:0]};
+    13                                               			end
+    14                                               			`OPCODE_STORE: begin // S-Type
+    15              1                         80     				imm = {{20{raw_imm[11]}}, raw_imm[11:0]};
+    16                                               			end
+    17                                               			`OPCODE_LUI, `OPCODE_AUIPC: begin // U-Type
+    18              1                        119     				imm = {raw_imm, 12'b0};
+    19                                               			end
+    20                                               			`OPCODE_BRANCH: begin // B-Type
+    21              1                         81     				imm = {{19{raw_imm[11]}}, raw_imm[11:0], 1'b0};
+    22                                               			end
+    23                                               			`OPCODE_JAL: begin // J-Type
+    24              1                         88     				imm = {{11{raw_imm[19]}}, raw_imm[19:0], 1'b0};
+    25                                               			end
+    26                                               			default: begin
+    27              1                         56     				imm = 32'b0;
+    28                                               			end
+    29                                                       endcase
+    30                                               	end
+    31                                               	
+    32                                               endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        11        11         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file ../modules/Immediate_Generator.v --
+
+------------------------------------CASE Branch------------------------------------
+    10                                       715     Count coming in to CASE
+    11              1                         61     			`OPCODE_JALR, `OPCODE_LOAD, `OPCODE_ITYPE, `OPCODE_FENCE, `OPCODE_ENVIRONMENT: begin // I-type
+    11              2                         54     
+    11              3                         56     
+    11              4                         44     
+    11              5                         76     
+    14              1                         80     			`OPCODE_STORE: begin // S-Type
+    17              1                         63     			`OPCODE_LUI, `OPCODE_AUIPC: begin // U-Type
+    17              2                         56     
+    20              1                         81     			`OPCODE_BRANCH: begin // B-Type
+    23              1                         88     			`OPCODE_JAL: begin // J-Type
+    26              1                         56     			default: begin
+Branch totals: 11 hits of 11 branches = 100.00%
+
+
+Toggle Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Toggle Bins                    118       118         0    100.00
+
+================================Toggle Details================================
+
+Toggle Coverage for File ../modules/Immediate_Generator.v --
+
+       Line                                   Node      1H->0L      0L->1H  "Coverage"
+--------------------------------------------------------------------------------------
+
+Total Node Count     =         59 
+Toggled Node Count   =         59 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (118 of 118 bins)
+
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+

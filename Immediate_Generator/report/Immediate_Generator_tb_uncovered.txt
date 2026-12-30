@@ -1,0 +1,9 @@
+
+ASSERTION RESULTS:
+--------------------------------------------------------------------
+Name                 File(Line)                   Failure      Pass 
+                                                  Count        Count
+--------------------------------------------------------------------
+/Immediate_Generator_tb_sv_unit/imm_gen_vplan_seq/body/#ublk#243420548#309/immed__312
+                     ../testbenches/uvm/Immediate_Generator_tb.sv(312)
+                                                        0          1
