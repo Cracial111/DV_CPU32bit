@@ -5,6 +5,10 @@ interface alu_ctrl_if(input logic clk);
   logic       imm_10   = 1'b0;
   logic [3:0] alu_op;
 
+  // Co kich hoat SVA sau nhip clk dau tien (tranh X luc t=0ps)
+  bit sva_en = 0;
+  always @(posedge clk) sva_en <= 1'b1;
+
   clocking drv_cb @(posedge clk);
     output opcode, funct3, funct7_5, imm_10;
   endclocking
@@ -19,7 +23,7 @@ interface alu_ctrl_if(input logic clk);
 
   // 1. alu_op khong bao gio duoc chua X/Z
   property p_no_unknown_alu_op;
-    @(negedge clk) disable iff ($isunknown(opcode))
+    @(negedge clk) disable iff (!sva_en)
     !$isunknown(alu_op);
   endproperty
   a_no_unknown_alu_op: assert property (p_no_unknown_alu_op)
@@ -27,7 +31,7 @@ interface alu_ctrl_if(input logic clk);
 
   // 2. Nhom lenh tinh dia chi & bo nho bat buoc xuat ALU_OP_ADD
   property p_mem_jump_must_add;
-    @(negedge clk) disable iff ($isunknown(opcode))
+    @(negedge clk) disable iff (!sva_en)
     (opcode inside {`OPCODE_AUIPC, `OPCODE_JAL, `OPCODE_JALR, `OPCODE_LOAD, `OPCODE_STORE})
     |-> (alu_op == `ALU_OP_ADD);
   endproperty
@@ -36,7 +40,7 @@ interface alu_ctrl_if(input logic clk);
 
   // 3. Opcode khong hop le bat buoc xuat ALU_OP_NOP
   property p_invalid_opcode_nop;
-    @(negedge clk) disable iff ($isunknown(opcode))
+    @(negedge clk) disable iff (!sva_en)
     !(opcode inside {
       `OPCODE_AUIPC, `OPCODE_JAL, `OPCODE_JALR, `OPCODE_BRANCH,
       `OPCODE_LOAD, `OPCODE_STORE, `OPCODE_ITYPE, `OPCODE_RTYPE, `OPCODE_ENVIRONMENT
@@ -48,7 +52,7 @@ interface alu_ctrl_if(input logic clk);
 
   // 4. Branch voi funct3 khong hop le bat buoc xuat ALU_OP_NOP
   property p_invalid_branch_f3_nop;
-    @(negedge clk) disable iff ($isunknown(opcode))
+    @(negedge clk) disable iff (!sva_en)
     (opcode == `OPCODE_BRANCH && (funct3 inside {3'b010, 3'b011}))
     |-> (alu_op == `ALU_OP_NOP);
   endproperty
